@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { isArchived } from '@/domain/schedule';
 import type { Habit, LocalDate } from '@/domain/types';
 import { useHabitActions } from '@/state/actions';
 import { ConfirmDialog } from '@/ui/Dialog';
 import { useToast } from '@/ui/Toast';
 
-/** Delete confirmation with "Archive instead", shared by the editor and the detail page. */
+/** Delete confirmation with "Archive instead" (unless already archived), shared by the editor, the detail page and All habits. */
 export function useDeleteHabit(onDone?: () => void) {
   const [target, setTarget] = useState<{ habit: Habit; today: LocalDate; checkins: number } | null>(null);
   const { remove, archive } = useHabitActions();
@@ -24,14 +25,18 @@ export function useDeleteHabit(onDone?: () => void) {
         close();
         onDone?.();
       }}
-      alternative={{
-        label: 'Archive instead',
-        run: () => {
-          archive(target.habit, target.today);
-          close();
-          onDone?.();
-        },
-      }}
+      alternative={
+        isArchived(target.habit)
+          ? undefined
+          : {
+              label: 'Archive instead',
+              run: () => {
+                archive(target.habit, target.today);
+                close();
+                onDone?.();
+              },
+            }
+      }
     />
   );
 

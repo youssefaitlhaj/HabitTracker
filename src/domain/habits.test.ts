@@ -55,9 +55,10 @@ describe('archive and restore', () => {
 });
 
 describe('moveHabit', () => {
-  it('swaps neighbours and ignores moves past the ends', () => {
+  it('drops a habit into the target place, shifting the ones between', () => {
     const [a, b, c] = [makeHabit({ order: 0 }), makeHabit({ order: 1 }), makeHabit({ order: 2 })];
-    expect(moveHabit([a!, b!, c!], b!.id, -1)).toEqual([b!.id, a!.id, c!.id]);
-    expect(moveHabit([a!, b!, c!], a!.id, -1)).toEqual([a!.id, b!.id, c!.id]);
+    expect(moveHabit([a!, b!, c!], c!.id, a!.id)).toEqual([c!.id, a!.id, b!.id]);
+    expect(moveHabit([a!, b!, c!], a!.id, c!.id)).toEqual([b!.id, c!.id, a!.id]);
+    expect(moveHabit([a!, b!, c!], a!.id, 'gone')).toEqual([a!.id, b!.id, c!.id]);
   });
 });
