@@ -62,18 +62,23 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: IconName;
   label: string;
-  tone?: 'plain' | 'oat' | 'primary';
+  tone?: keyof typeof ICON_TONES;
 }
 
 const ICON_TONES = {
   plain: 'bg-transparent text-muted hover:bg-oat',
   oat: 'bg-oat text-ink hover:bg-oat-deep',
   primary: 'bg-whisky text-on-accent hover:bg-oak',
+  danger: 'bg-transparent text-muted hover:bg-error-soft hover:text-error',
 } as const;
 
-export function IconButton({ icon, label, tone = 'plain', className, type = 'button', ...rest }: IconButtonProps) {
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  { icon, label, tone = 'plain', className, type = 'button', ...rest },
+  ref,
+) {
   return (
     <button
+      ref={ref}
       type={type}
       aria-label={label}
       title={label}
@@ -87,4 +92,4 @@ export function IconButton({ icon, label, tone = 'plain', className, type = 'but
       <Icon name={icon} />
     </button>
   );
-}
+});

@@ -107,12 +107,12 @@ export function sortHabits(habits: Habit[]): Habit[] {
   return [...habits].sort((a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt));
 }
 
-/** Moves a habit one place up or down; returns the new id order. */
-export function moveHabit(habits: Habit[], id: string, direction: -1 | 1): string[] {
+/** Moves a habit into the place of `targetId` (as when dropped there); returns the new id order. */
+export function moveHabit(habits: Habit[], id: string, targetId: string): string[] {
   const ids = sortHabits(habits).map((h) => h.id);
-  const i = ids.indexOf(id);
-  const j = i + direction;
-  if (i < 0 || j < 0 || j >= ids.length) return ids;
-  [ids[i], ids[j]] = [ids[j]!, ids[i]!];
+  const from = ids.indexOf(id);
+  const to = ids.indexOf(targetId);
+  if (from < 0 || to < 0) return ids;
+  ids.splice(to, 0, ...ids.splice(from, 1));
   return ids;
 }

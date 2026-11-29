@@ -62,6 +62,27 @@ describe('Ledger app', () => {
     expect(screen.getByText(/0 of 3 this week/)).toBeInTheDocument();
   });
 
+  it('deletes a habit from All habits after a themed confirmation', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await signUp(user);
+    await user.click(await screen.findByRole('button', { name: 'Continue' }));
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.click(screen.getByRole('button', { name: 'Go to Today' }));
+    await user.click((await screen.findAllByRole('link', { name: /Habits/ }))[0]!);
+
+    expect(await screen.findByRole('button', { name: 'Move Morning walk' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Delete Morning walk' }));
+    const confirm = await screen.findByRole('alertdialog', { name: 'Delete “Morning walk”?' });
+    await user.click(within(confirm).getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('link', { name: 'Morning walk' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Delete Morning walk' }));
+    await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Delete forever' }));
+    expect(screen.queryByRole('link', { name: 'Morning walk' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Morning walk deleted.')).toBeInTheDocument();
+  });
+
   it('starts each section at the top of the page', async () => {
     const user = userEvent.setup();
     const scrollTo = vi.spyOn(window, 'scrollTo');
