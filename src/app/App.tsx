@@ -15,6 +15,7 @@ import { TasksPage } from '@/features/tasks/TasksPage';
 import { TodayPage } from '@/features/today/TodayPage';
 import { BackendProvider } from '@/state/session';
 import { ThemeProvider } from '@/ui/theme';
+import { ThemedFavicon } from '@/ui/Logo';
 import { ToastProvider } from '@/ui/Toast';
 import { AppShell } from './shell/AppShell';
 import { FirstRunGate, RequireAuth } from './shell/RequireAuth';
@@ -38,6 +39,7 @@ export function App({ backend }: { backend: Backend }) {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
+        <ThemedFavicon />
         <ToastProvider>
           <BackendProvider backend={backend}>
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>

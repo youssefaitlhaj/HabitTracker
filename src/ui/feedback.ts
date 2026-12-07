@@ -15,7 +15,7 @@ export const FEEDBACK: Record<FeedbackKind, KindStyle> = {
   info: {
     icon: 'info',
     role: 'status',
-    toast: { color: '#E8B67A', tint: 'rgba(232, 182, 122, 0.16)' },
+    toast: { color: 'rgb(var(--amber))', tint: 'rgb(var(--amber) / 0.16)' },
     banner: { surface: 'bg-oat text-ink border border-line', badge: 'bg-cask text-amber' },
   },
   success: {
