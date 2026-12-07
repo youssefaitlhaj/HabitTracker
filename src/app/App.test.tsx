@@ -160,4 +160,34 @@ describe('Ledger app', () => {
     await openSettings(user, 'Notifications');
     expect(await screen.findByText('Reminders aren’t set up yet')).toBeInTheDocument();
   });
+
+  it('keeps the colour palette in the account, so another device gets it', async () => {
+    const user = userEvent.setup();
+    const first = renderApp();
+    await signUpAndSkipSetup(user);
+    await openSettings(user, 'Preferences');
+    await user.click(await screen.findByRole('button', { name: 'Sage' }));
+    expect(document.documentElement.dataset.palette).toBe('sage');
+    first.unmount();
+
+    // Another device: same account, nothing saved on the device yet.
+    localStorage.removeItem('ledger.palette');
+    document.documentElement.dataset.palette = 'oat';
+    renderApp();
+    await screen.findByRole('heading', { level: 1 });
+    await vi.waitFor(() => expect(document.documentElement.dataset.palette).toBe('sage'));
+  });
+
+  it('copies a palette picked on this device before syncing into the account', async () => {
+    localStorage.setItem('ledger.palette', 'indigo');
+    const user = userEvent.setup();
+    const first = renderApp();
+    await signUpAndSkipSetup(user);
+    await screen.findByRole('heading', { level: 1 });
+    first.unmount();
+
+    localStorage.removeItem('ledger.palette');
+    renderApp();
+    await vi.waitFor(() => expect(document.documentElement.dataset.palette).toBe('indigo'));
+  });
 });

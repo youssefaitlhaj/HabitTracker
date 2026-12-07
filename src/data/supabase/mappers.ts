@@ -1,4 +1,4 @@
-import type { Checkin, Habit, Note, Profile, ProfileSettings, Task, Weekday } from '@/domain/types';
+import { PALETTES, type Checkin, type Habit, type Note, type Palette, type Profile, type ProfileSettings, type Task, type Weekday } from '@/domain/types';
 import type { ProfilePatch } from '../ports';
 
 /** Row shapes returned by Supabase and their conversion to domain objects. */
@@ -12,6 +12,7 @@ export interface ProfileRow {
   default_rest_days: number;
   show_streaks: boolean;
   celebrate: boolean;
+  palette: string | null;
   onboarded_at: string | null;
   last_export_at: string | null;
   created_at: string;
@@ -48,6 +49,7 @@ export function settingsFromRow(row: ProfileRow): ProfileSettings {
     defaultRestDays: row.default_rest_days,
     showStreaks: row.show_streaks,
     celebrate: row.celebrate,
+    palette: PALETTES.find((p): p is Palette => p === row.palette) ?? null,
   };
 }
 
@@ -71,6 +73,7 @@ export function profilePatchToRow(patch: ProfilePatch): Partial<ProfileRow> & { 
   if (patch.defaultRestDays !== undefined) row.default_rest_days = patch.defaultRestDays;
   if (patch.showStreaks !== undefined) row.show_streaks = patch.showStreaks;
   if (patch.celebrate !== undefined) row.celebrate = patch.celebrate;
+  if (patch.palette !== undefined) row.palette = patch.palette;
   if (patch.onboarded) row.onboarded_at = new Date().toISOString();
   return row;
 }

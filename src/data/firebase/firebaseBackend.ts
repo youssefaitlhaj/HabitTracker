@@ -227,7 +227,7 @@ class UserData {
 
   async profileDoc(): Promise<ProfileDoc> {
     const snap = await readDoc(this.profileRef);
-    if (snap.exists()) return snap.data() as ProfileDoc;
+    if (snap.exists()) return { ...DEFAULT_SETTINGS, ...(snap.data() as Partial<ProfileDoc>) } as ProfileDoc;
     const created = newProfile(this.auth.currentUser?.displayName ?? '', detectTimeZone());
     await save(setDoc(this.profileRef, created));
     return created;
@@ -403,9 +403,9 @@ const FEEDBACK_LIST_LIMIT = 500;
 class FirebaseSnapshots extends FirebaseRepository implements SnapshotRepository {
   async load(): Promise<Snapshot> {
     const [profile, habits, months] = await Promise.all([this.data.profileDoc(), this.data.habitDocs(), this.data.taskMonths()]);
-    const { name, timezone, weekStart, defaultRestDays, showStreaks, celebrate } = profile;
+    const { name, timezone, weekStart, defaultRestDays, showStreaks, celebrate, palette } = profile;
     return {
-      profile: { name, timezone, weekStart, defaultRestDays, showStreaks, celebrate },
+      profile: { name, timezone, weekStart, defaultRestDays, showStreaks, celebrate, palette },
       habits: habits.map(habitFields),
       checkins: habits.flatMap(checkinsOf),
       notes: habits.flatMap(notesOf),

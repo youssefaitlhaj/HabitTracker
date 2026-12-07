@@ -7,6 +7,7 @@ import { useRefreshLedger } from '@/state/mutations';
 import { useRepos, useSession } from '@/state/session';
 import { LoadingScreen } from '@/ui/Display';
 import { useToast } from '@/ui/Toast';
+import { usePaletteSync } from './usePaletteSync';
 
 /** Guards signed-in routes and runs the once-per-sign-in effects. */
 export function RequireAuth({ children }: { children: ReactNode }) {
@@ -24,8 +25,9 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   );
 }
 
-/** Logging in within 7 days cancels a pending account deletion (design §8.1). */
+/** Logging in within 7 days cancels a pending account deletion (design §8.1); the account's palette applies here. */
 function SignedInEffects() {
+  usePaletteSync();
   const { repos, session } = useRepos();
   const toast = useToast();
   const refresh = useRefreshLedger();
