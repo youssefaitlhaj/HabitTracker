@@ -3,7 +3,8 @@ import { MAX_REST_DAYS } from '@/domain/habits';
 import { useProfileUpdate } from '@/state/actions';
 import type { Ledger } from '@/state/ledger';
 import { Segmented, Stepper, Switch } from '@/ui/Choice';
-import { useTheme, type ThemeChoice } from '@/ui/theme';
+import { cx } from '@/ui/cx';
+import { PALETTE_INFO, PALETTES, useTheme, type ThemeChoice } from '@/ui/theme';
 import { useToast } from '@/ui/Toast';
 import { SettingsCard, SettingsRow } from './SettingsPage';
 
@@ -19,9 +20,9 @@ export function PreferencesTab({ ledger }: { ledger: Ledger }) {
 
   return (
     <SettingsCard title="Preferences" titleId="prefs-h">
-      <SettingsRow label="Theme" hint="Applies on this device. System follows your phone or computer.">
+      <SettingsRow label="Mode" hint="Applies on this device. System follows your phone or computer.">
         <Segmented<ThemeChoice>
-          label="Theme"
+          label="Mode"
           value={theme.choice}
           onChange={theme.setChoice}
           options={[
@@ -30,6 +31,32 @@ export function PreferencesTab({ ledger }: { ledger: Ledger }) {
             { value: 'system', label: 'System' },
           ]}
         />
+      </SettingsRow>
+      <SettingsRow label="Colour" hint="Recolours the app and its logo on this device.">
+        <div role="group" aria-label="Colour" className="flex gap-1">
+          {PALETTES.map((p) => {
+            const [page, accent] = PALETTE_INFO[p].preview[theme.resolved];
+            const on = theme.palette === p;
+            return (
+              <button
+                key={p}
+                type="button"
+                aria-pressed={on}
+                onClick={() => theme.setPalette(p)}
+                className="flex min-w-14 flex-col items-center gap-1 rounded-field p-1 text-xs font-semibold text-ink"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cx('grid h-11 w-11 place-items-center rounded-full border-2', on ? 'border-ink' : 'border-line')}
+                  style={{ background: page }}
+                >
+                  <span className="h-4 w-4 rounded-full" style={{ background: accent }} />
+                </span>
+                {PALETTE_INFO[p].label}
+              </button>
+            );
+          })}
+        </div>
       </SettingsRow>
       <SettingsRow label="Week starts on" hint="Changing this recalculates rest days and weekly habits for all history.">
         <Segmented

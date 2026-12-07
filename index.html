@@ -11,11 +11,13 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>Ledger</title>
     <script>
-      // Sets the theme before the first paint so dark mode never flashes light (see src/ui/theme.tsx).
+      // Sets the theme and palette before the first paint so dark mode never flashes light (see src/ui/theme.tsx).
       try {
         var t = localStorage.getItem('ledger.theme');
         var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var p = localStorage.getItem('ledger.palette');
+        if (p === 'graphite' || p === 'sage' || p === 'indigo') document.documentElement.dataset.palette = p;
       } catch (e) {}
     </script>
   </head>

@@ -38,10 +38,10 @@ export default {
       boxShadow: {
         lift: '0 1px 2px rgba(42, 26, 15, 0.18)',
         dialog: '0 24px 64px rgba(12, 8, 5, 0.40)',
-        toast: '0 16px 40px rgba(12, 8, 5, 0.32), 0 0 0 1px rgba(232, 182, 122, 0.14)',
+        toast: '0 16px 40px rgba(12, 8, 5, 0.32), 0 0 0 1px rgb(var(--amber) / 0.14)',
         pop: '0 16px 40px rgba(12, 8, 5, 0.22)',
         knob: '0 1px 3px rgba(42, 26, 15, 0.3)',
-        fab: '0 8px 20px rgba(160, 82, 29, 0.35)',
+        fab: '0 8px 20px rgb(var(--whisky) / 0.35)',
       },
       keyframes: {
         'toast-in': { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'none' } },
@@ -49,7 +49,7 @@ export default {
         'pop-in': { from: { opacity: '0', transform: 'translateY(6px) scale(.98)' }, to: { opacity: '1', transform: 'none' } },
         'sheet-in': { from: { opacity: '0', transform: 'translateY(40px)' }, to: { opacity: '1', transform: 'none' } },
         shimmer: { '0%': { backgroundPosition: '-200px 0' }, '100%': { backgroundPosition: '200px 0' } },
-        glow: { '0%, 100%': { filter: 'none' }, '50%': { filter: 'drop-shadow(0 0 10px rgba(232,182,122,.9))' } },
+        glow: { '0%, 100%': { filter: 'none' }, '50%': { filter: 'drop-shadow(0 0 10px rgb(var(--amber) / 0.9))' } },
       },
       animation: {
         'toast-in': 'toast-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1)',

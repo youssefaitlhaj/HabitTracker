@@ -126,7 +126,7 @@ function ToastView({ toast, duration, paused, onPause, onDismiss }: ToastViewPro
               toast.action?.run();
               onDismiss();
             }}
-            className="min-h-10 rounded-[10px] bg-[rgba(240,180,106,0.12)] px-3 text-sm font-semibold text-[#F0B46A]"
+            className="min-h-10 rounded-[10px] bg-amber/[0.12] px-3 text-sm font-semibold text-amber"
           >
             {toast.action.label}
           </button>

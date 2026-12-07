@@ -30,6 +30,7 @@
     --on-cask-muted: 217 199 170;
     --cask-soft: 233 223 204;
     --amber: 232 182 122;
+    --amber-deep: 217 160 102;
     --done-surface: 247 236 220;
     --done-line: 226 195 156;
     --rest: 233 203 162;
@@ -103,6 +104,221 @@
     --logo-arch: 232 182 122;
     --logo-book: 244 238 226;
     --logo-bud: 217 160 102;
+  }
+
+  /*
+   * Colour palettes (Settings › Preferences). Oat is the default above; each palette overrides the
+   * tokens that carry its hue, for light and dark. Success / warning / error stay shared.
+   * The always-dark panel (cask) and its accent (amber) are set once per palette, for both modes.
+   */
+  :root[data-palette='graphite'] {
+    --paper: 244 244 245;
+    --surface: 252 252 253;
+    --field: 255 255 255;
+    --oat: 234 234 237;
+    --oat-deep: 221 221 224;
+    --line: 226 226 230;
+    --line-soft: 238 238 240;
+    --line-strong: 195 195 202;
+    --control: 137 137 145;
+    --ink: 24 24 27;
+    --muted: 90 90 98;
+    --placeholder: 109 109 117;
+    --whisky: 180 83 9;
+    --oak: 124 58 10;
+    --on-accent: 255 255 255;
+    --done-surface: 246 238 233;
+    --done-line: 230 201 180;
+    --rest: 232 205 185;
+    --bar: 192 173 163;
+    --shimmer: 250 250 250;
+    --toast: 36 29 26;
+    --heat-0: 229 229 230;
+    --heat-1: 228 204 186;
+    --heat-2: 209 155 115;
+    --heat-3: 180 83 9;
+    --heat-4: 94 48 15;
+    --logo-arch: 180 83 9;
+    --logo-book: 24 24 27;
+    --logo-bud: 124 58 10;
+    --cask: 32 33 37;
+    --on-cask: 244 244 245;
+    --on-cask-muted: 201 201 207;
+    --cask-soft: 228 228 232;
+    --amber: 242 162 92;
+    --amber-deep: 232 176 122;
+  }
+
+  :root[data-palette='graphite'][data-theme='dark'] {
+    --paper: 15 16 18;
+    --surface: 24 25 28;
+    --field: 20 20 23;
+    --oat: 34 35 39;
+    --oat-deep: 46 47 51;
+    --line: 43 45 49;
+    --line-soft: 34 36 40;
+    --line-strong: 69 71 77;
+    --control: 119 120 126;
+    --ink: 241 241 239;
+    --muted: 160 161 166;
+    --placeholder: 144 145 149;
+    --whisky: 242 162 92;
+    --oak: 232 176 122;
+    --on-accent: 26 18 6;
+    --done-surface: 55 44 37;
+    --done-line: 111 80 54;
+    --rest: 100 73 50;
+    --bar: 104 89 80;
+    --shimmer: 55 56 59;
+    --toast: 46 47 49;
+    --heat-0: 34 35 39;
+    --heat-1: 86 67 52;
+    --heat-2: 138 98 66;
+    --heat-3: 200 137 81;
+    --heat-4: 246 190 141;
+    --logo-arch: 242 162 92;
+    --logo-book: 241 241 239;
+    --logo-bud: 232 176 122;
+  }
+
+  :root[data-palette='sage'] {
+    --paper: 241 244 238;
+    --surface: 250 252 248;
+    --field: 255 255 255;
+    --oat: 230 235 225;
+    --oat-deep: 218 223 213;
+    --line: 220 227 213;
+    --line-soft: 234 238 229;
+    --line-strong: 185 196 177;
+    --control: 128 141 124;
+    --ink: 23 32 26;
+    --muted: 82 96 80;
+    --placeholder: 102 115 100;
+    --whisky: 46 106 78;
+    --oak: 30 74 54;
+    --on-accent: 255 255 255;
+    --done-surface: 234 240 234;
+    --done-line: 189 208 197;
+    --rest: 193 211 200;
+    --bar: 157 178 157;
+    --shimmer: 248 250 246;
+    --toast: 25 38 30;
+    --heat-0: 226 229 223;
+    --heat-1: 192 210 198;
+    --heat-2: 134 168 150;
+    --heat-3: 46 106 78;
+    --heat-4: 28 61 46;
+    --logo-arch: 46 106 78;
+    --logo-book: 23 32 26;
+    --logo-bud: 30 74 54;
+    --cask: 27 42 33;
+    --on-cask: 241 244 238;
+    --on-cask-muted: 195 210 198;
+    --cask-soft: 224 232 225;
+    --amber: 124 203 158;
+    --amber-deep: 168 221 190;
+  }
+
+  :root[data-palette='sage'][data-theme='dark'] {
+    --paper: 14 20 17;
+    --surface: 22 30 25;
+    --field: 18 25 21;
+    --oat: 31 41 34;
+    --oat-deep: 43 53 46;
+    --line: 38 50 42;
+    --line-soft: 31 41 34;
+    --line-strong: 62 78 67;
+    --control: 114 132 119;
+    --ink: 231 240 233;
+    --muted: 157 176 162;
+    --placeholder: 141 158 146;
+    --whisky: 124 203 158;
+    --oak: 168 221 190;
+    --on-accent: 11 21 16;
+    --done-surface: 36 54 44;
+    --done-line: 63 99 78;
+    --rest: 58 91 72;
+    --bar: 74 103 85;
+    --shimmer: 51 61 54;
+    --toast: 43 51 46;
+    --heat-0: 31 41 34;
+    --heat-1: 54 82 65;
+    --heat-2: 78 122 96;
+    --heat-3: 105 171 133;
+    --heat-4: 163 219 187;
+    --logo-arch: 124 203 158;
+    --logo-book: 231 240 233;
+    --logo-bud: 168 221 190;
+  }
+
+  :root[data-palette='indigo'] {
+    --paper: 243 244 251;
+    --surface: 251 251 254;
+    --field: 255 255 255;
+    --oat: 231 233 246;
+    --oat-deep: 218 221 234;
+    --line: 221 224 240;
+    --line-soft: 234 236 246;
+    --line-strong: 185 190 220;
+    --control: 129 134 166;
+    --ink: 22 25 53;
+    --muted: 83 88 121;
+    --placeholder: 103 108 137;
+    --whisky: 79 91 213;
+    --oak: 53 64 168;
+    --on-accent: 255 255 255;
+    --done-surface: 237 238 251;
+    --done-line: 199 203 242;
+    --rest: 203 206 243;
+    --bar: 164 170 219;
+    --shimmer: 249 250 253;
+    --toast: 27 30 66;
+    --heat-0: 228 229 237;
+    --heat-1: 202 206 242;
+    --heat-2: 153 160 230;
+    --heat-3: 79 91 213;
+    --heat-4: 44 52 134;
+    --logo-arch: 79 91 213;
+    --logo-book: 22 25 53;
+    --logo-bud: 53 64 168;
+    --cask: 29 33 71;
+    --on-cask: 243 244 251;
+    --on-cask-muted: 198 202 236;
+    --cask-soft: 226 228 247;
+    --amber: 142 155 255;
+    --amber-deep: 181 190 255;
+  }
+
+  :root[data-palette='indigo'][data-theme='dark'] {
+    --paper: 13 15 28;
+    --surface: 22 26 44;
+    --field: 18 20 36;
+    --oat: 31 36 56;
+    --oat-deep: 43 48 68;
+    --line: 39 44 68;
+    --line-soft: 31 36 57;
+    --line-strong: 63 69 102;
+    --control: 118 123 155;
+    --ink: 237 239 255;
+    --muted: 163 168 199;
+    --placeholder: 146 151 180;
+    --whisky: 142 155 255;
+    --oak: 181 190 255;
+    --on-accent: 13 15 28;
+    --done-surface: 39 44 74;
+    --done-line: 70 78 128;
+    --rest: 64 71 118;
+    --bar: 79 86 133;
+    --shimmer: 52 56 76;
+    --toast: 44 47 65;
+    --heat-0: 31 36 56;
+    --heat-1: 59 66 106;
+    --heat-2: 86 96 156;
+    --heat-3: 120 131 215;
+    --heat-4: 176 185 255;
+    --logo-arch: 142 155 255;
+    --logo-book: 237 239 255;
+    --logo-bud: 181 190 255;
   }
 
   @media (max-width: 767px) {
