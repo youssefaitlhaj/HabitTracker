@@ -92,6 +92,10 @@ export interface TaskDraft {
   severity: Severity | null;
 }
 
+/** Colour palettes the app can be shown in (see src/index.css). */
+export const PALETTES = ['oat', 'graphite', 'sage', 'indigo'] as const;
+export type Palette = (typeof PALETTES)[number];
+
 /** Settings the user controls; part of every export. */
 export interface ProfileSettings {
   name: string;
@@ -100,6 +104,8 @@ export interface ProfileSettings {
   defaultRestDays: number;
   showStreaks: boolean;
   celebrate: boolean;
+  /** Synced across devices. Null until first chosen, so a device's earlier choice can move into the account. */
+  palette: Palette | null;
 }
 
 export interface Profile extends ProfileSettings {

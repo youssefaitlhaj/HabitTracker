@@ -4,7 +4,8 @@ import { useProfileUpdate } from '@/state/actions';
 import type { Ledger } from '@/state/ledger';
 import { Segmented, Stepper, Switch } from '@/ui/Choice';
 import { cx } from '@/ui/cx';
-import { PALETTE_INFO, PALETTES, useTheme, type ThemeChoice } from '@/ui/theme';
+import { PALETTES } from '@/domain/types';
+import { PALETTE_INFO, useTheme, type ThemeChoice } from '@/ui/theme';
 import { useToast } from '@/ui/Toast';
 import { SettingsCard, SettingsRow } from './SettingsPage';
 
@@ -32,7 +33,7 @@ export function PreferencesTab({ ledger }: { ledger: Ledger }) {
           ]}
         />
       </SettingsRow>
-      <SettingsRow label="Colour" hint="Recolours the app and its logo on this device.">
+      <SettingsRow label="Colour" hint="Recolours the app and its logo on all your devices.">
         <div role="group" aria-label="Colour" className="flex gap-1">
           {PALETTES.map((p) => {
             const [page, accent] = PALETTE_INFO[p].preview[theme.resolved];
@@ -42,7 +43,10 @@ export function PreferencesTab({ ledger }: { ledger: Ledger }) {
                 key={p}
                 type="button"
                 aria-pressed={on}
-                onClick={() => theme.setPalette(p)}
+                onClick={() => {
+                  theme.setPalette(p);
+                  save({ palette: p }, `Colour set to ${PALETTE_INFO[p].label}.`);
+                }}
                 className="flex min-w-14 flex-col items-center gap-1 rounded-field p-1 text-xs font-semibold text-ink"
               >
                 <span

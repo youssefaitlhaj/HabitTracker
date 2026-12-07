@@ -10,6 +10,7 @@ const TASK = '6f1c0b1e-3c1a-4d2e-9b7a-2f9d4a1c0e04';
 
 const profile: Snapshot['profile'] = {
   name: 'Sam', timezone: 'Europe/Berlin', weekStart: 'monday', defaultRestDays: 1, showStreaks: true, celebrate: true,
+  palette: 'sage',
 };
 
 function snapshot(): Snapshot {
@@ -46,6 +47,13 @@ describe('export and import', () => {
     const legacy = { ...file, tasks: file.tasks.map(({ notes: _n, time: _t, severity: _s, ...t }) => t) };
     const result = parseImport(JSON.stringify(legacy));
     expect(result.ok && result.snapshot.tasks[0]).toMatchObject({ notes: '', time: null, severity: null });
+  });
+
+  it('imports exports made before the colour palette synced', () => {
+    const file = buildExport(snapshot(), 'x');
+    const { palette: _p, ...older } = file.profile;
+    const result = parseImport(JSON.stringify({ ...file, profile: older }));
+    expect(result.ok && result.snapshot.profile.palette).toBeNull();
   });
 
   it('still imports exports made before tasks existed', () => {

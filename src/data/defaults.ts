@@ -5,6 +5,7 @@ export const DEFAULT_SETTINGS: Omit<ProfileSettings, 'name' | 'timezone'> = {
   defaultRestDays: 1,
   showStreaks: true,
   celebrate: true,
+  palette: null,
 };
 
 export function newId(): string {

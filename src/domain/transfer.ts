@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { isLocalDate } from './date';
 import { isArchived } from './schedule';
-import { CATEGORIES, HABIT_COLORS, SEVERITIES } from './types';
+import { CATEGORIES, HABIT_COLORS, PALETTES, SEVERITIES } from './types';
 import type { Habit, LocalDate, Snapshot, Weekday } from './types';
 
 /** JSON export / import format, version 1 (design §8.7). */
@@ -49,6 +49,8 @@ const exportSchema = z
       defaultRestDays: z.number().int().min(0).max(2),
       showStreaks: z.boolean(),
       celebrate: z.boolean(),
+      /** Added 2026-12-07; older exports have none. */
+      palette: z.enum(PALETTES).nullable().default(null),
     }),
     habits: z.array(habitSchema),
     checkins: z.array(z.object({ habitId: z.string().uuid(), date: localDate })),

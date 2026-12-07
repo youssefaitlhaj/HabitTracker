@@ -153,6 +153,7 @@ class LocalProfiles extends LocalRepository implements ProfileRepository {
   async get(): Promise<Profile> {
     const d = this.doc;
     return {
+      ...DEFAULT_SETTINGS,
       ...d.settings,
       id: d.id,
       email: d.email,
@@ -252,7 +253,7 @@ class LocalTasks extends LocalRepository implements TaskRepository {
 class LocalSnapshots extends LocalRepository implements SnapshotRepository {
   async load(): Promise<Snapshot> {
     const d = this.doc;
-    return { profile: d.settings, habits: d.habits, checkins: d.checkins, notes: d.notes, tasks: d.tasks ?? [] };
+    return { profile: { ...DEFAULT_SETTINGS, ...d.settings }, habits: d.habits, checkins: d.checkins, notes: d.notes, tasks: d.tasks ?? [] };
   }
 
   replace(s: Snapshot): Promise<void> {

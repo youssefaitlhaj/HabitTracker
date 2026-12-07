@@ -1,15 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { PALETTES, type Palette } from '@/domain/types';
 
 /**
- * Light / dark / system mode plus a colour palette, both remembered per device. They are written to
+ * Light / dark / system mode and the colour palette, remembered per device (the palette is also
+ * kept in the account, see usePaletteSync). They are written to
  * <html data-theme> and <html data-palette>, which switch every colour token in index.css.
  * (index.html repeats the first lines of this logic inline so the first paint has no flash.)
  */
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
-export const PALETTES = ['oat', 'graphite', 'sage', 'indigo'] as const;
-export type Palette = (typeof PALETTES)[number];
 
 /** Name and preview colours (page, accent) of each palette in each mode, for the picker in Settings. */
 export const PALETTE_INFO: Record<Palette, { label: string; preview: Record<ResolvedTheme, [string, string]> }> = {
