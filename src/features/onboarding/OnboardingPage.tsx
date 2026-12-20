@@ -12,6 +12,7 @@ import { cx } from '@/ui/cx';
 import { Field, TextInput } from '@/ui/Field';
 import { Icon } from '@/ui/Icon';
 import { Wordmark } from '@/ui/Logo';
+import { TimePicker } from '@/ui/TimePicker';
 import { useToast } from '@/ui/Toast';
 
 /** First-run setup in three steps (design §8.10, Onboarding.dc.html). */
@@ -163,7 +164,7 @@ function Onboarding({ ledger }: { ledger: Ledger }) {
               <div className="flex items-center gap-2.5">
                 <Switch label="Daily reminder" checked={reminder !== null} onChange={(on) => setReminder(on ? '20:30' : null)} />
                 <label htmlFor="ob-time" className="sr-only">Reminder time</label>
-                <TextInput id="ob-time" type="time" className="!h-11 !w-auto" disabled={reminder === null} value={reminder ?? '20:30'} onChange={(e) => setReminder(e.target.value)} />
+                <TimePicker id="ob-time" className="!h-11 w-[120px]" disabled={reminder === null} value={reminder ?? '20:30'} onChange={setReminder} />
               </div>
             </div>
             <div className="flex flex-col gap-3 py-4">
