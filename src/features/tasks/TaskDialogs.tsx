@@ -7,6 +7,7 @@ import { useLedger, type Ledger } from '@/state/ledger';
 import { Button } from '@/ui/Button';
 import { Segmented } from '@/ui/Choice';
 import { DatePicker } from '@/ui/DatePicker';
+import { TimePicker } from '@/ui/TimePicker';
 import { Dialog } from '@/ui/Dialog';
 import { Field, TextArea, TextInput } from '@/ui/Field';
 import { useToast } from '@/ui/Toast';
@@ -178,7 +179,7 @@ function TaskEditorDialog({ task, preset, ledger, onClose }: { task: Task | null
           </Field>
           <Field label={<>Time <span className="font-normal text-muted">(optional)</span></>} error={errors.time} hint={draft.date ? undefined : 'Pick a date first.'}>
             {(c) => (
-              <TextInput id={c.id} aria-describedby={c.describedBy} invalid={c.invalid} type="time" disabled={!draft.date} value={draft.time ?? ''} onChange={(e) => set('time', e.target.value || null)} />
+              <TimePicker id={c.id} describedBy={c.describedBy} invalid={c.invalid} disabled={!draft.date} value={draft.time} onChange={(t) => set('time', t)} onClear={() => set('time', null)} />
             )}
           </Field>
         </div>

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { addMonths, endOfMonth, formatDate, formatLong, startOfMonth, weekRows } from '@/domain/date';
 import type { LocalDate, WeekStart } from '@/domain/types';
 import { CalendarGrid } from './CalendarGrid';
 import { cx } from './cx';
 import { fieldClass } from './Field';
 import { Icon } from './Icon';
+import { POPOVER_PANEL, useInlinePopover } from './popover';
 
 interface DatePickerProps {
   id?: string;
@@ -23,30 +24,11 @@ interface DatePickerProps {
 
 /**
  * Styled date picker (no browser default popup), built on CalendarGrid.
- * The calendar opens inline below the field so scrolling sheets and dialogs never clip it.
+ * The calendar opens inline below the field (useInlinePopover).
  */
 export function DatePicker({ id, value, onChange, onClear, today, weekStart, min, max, invalid, describedBy }: DatePickerProps) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, root, panel } = useInlinePopover();
   const [month, setMonth] = useState(startOfMonth(value ?? today));
-  const root = useRef<HTMLDivElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !root.current?.contains(e.target as Node)) {
-        e.stopPropagation();
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', close, true);
-    return () => {
-      document.removeEventListener('mousedown', close);
-      document.removeEventListener('keydown', close, true);
-    };
-  }, [open]);
 
   const allowed = (d: LocalDate) => (!min || d >= min) && (!max || d <= max);
   const pick = (d: LocalDate) => {
@@ -84,7 +66,7 @@ export function DatePicker({ id, value, onChange, onClear, today, weekStart, min
           ref={panel}
           role="dialog"
           aria-label="Choose a date"
-          className="flex w-full max-w-[320px] animate-pop-in flex-col gap-2.5 rounded-[18px] border border-line bg-surface p-3.5 shadow-pop"
+          className={cx(POPOVER_PANEL, 'w-full max-w-[320px]')}
         >
           <div className="flex items-center justify-between">
             <MonthButton dir={-1} onClick={() => setMonth(addMonths(month, -1))} disabled={!!min && month <= min} />

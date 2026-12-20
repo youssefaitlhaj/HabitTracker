@@ -7,6 +7,7 @@ import { useRefreshLedger } from '@/state/mutations';
 import { useRepos, useSession } from '@/state/session';
 import { LoadingScreen } from '@/ui/Display';
 import { useToast } from '@/ui/Toast';
+import { LoadFailed } from './LedgerView';
 import { usePaletteSync } from './usePaletteSync';
 
 /** Guards signed-in routes and runs the once-per-sign-in effects. */
@@ -50,7 +51,12 @@ function SignedInEffects() {
 export function FirstRunGate({ children }: { children: ReactNode }) {
   const profile = useProfile();
   const habits = useHabits();
-  if (!profile.data || !habits.data) return <LoadingScreen />;
+  if (!profile.data || !habits.data) {
+    // A failed load needs a way out: otherwise the loading screen stays forever (and an installed app has no reload button).
+    const failed = [profile, habits].filter((q) => q.isError);
+    if (failed.length === 0) return <LoadingScreen />;
+    return <LoadFailed error={failed[0]!.error as Error} retry={() => failed.forEach((q) => void q.refetch())} retrying={failed.some((q) => q.isFetching)} />;
+  }
   if (!profile.data.onboarded && habits.data.length === 0) return <Navigate to="/welcome" replace />;
   return <>{children}</>;
 }

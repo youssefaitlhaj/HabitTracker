@@ -9,6 +9,7 @@ import { Button } from '@/ui/Button';
 import { Chip, Segmented, Stepper, Switch } from '@/ui/Choice';
 import { cx } from '@/ui/cx';
 import { DatePicker } from '@/ui/DatePicker';
+import { TimePicker } from '@/ui/TimePicker';
 import { Dialog } from '@/ui/Dialog';
 import { Field, FieldError, TextArea, TextInput } from '@/ui/Field';
 import { useToast } from '@/ui/Toast';
@@ -229,14 +230,13 @@ function HabitEditorDialog({ habit, ledger, onClose }: DialogProps) {
               {(c) => (
                 <div className="flex items-center gap-2.5">
                   <Switch label="Reminder" checked={draft.reminder !== null} onChange={(on) => set('reminder', on ? '07:30' : null)} />
-                  <TextInput
+                  <TimePicker
                     id={c.id}
-                    aria-describedby={c.describedBy}
-                    type="time"
-                    className="!w-auto"
+                    describedBy={c.describedBy}
+                    className="w-[120px]"
                     disabled={draft.reminder === null}
                     value={draft.reminder ?? '07:30'}
-                    onChange={(e) => set('reminder', e.target.value)}
+                    onChange={(t) => set('reminder', t)}
                   />
                 </div>
               )}

@@ -36,7 +36,7 @@ const NAV: NavItem[] = [
 ];
 
 const byPath = (to: string) => NAV.find((n) => n.to === to)!;
-/** Phone bar: two items, the + button, two items. Settings is the profile picture on Today. */
+/** Phone bar: two items, the + button, two items. Settings is the profile picture in the phone top bar. */
 const BAR_LEFT = [byPath('/'), byPath('/tasks')];
 const BAR_RIGHT = [byPath('/habits'), byPath('/progress')];
 
@@ -90,6 +90,19 @@ function ProfileLink() {
         <span className="truncate text-xs text-muted">{profile.email}</span>
       </span>
     </NavLink>
+  );
+}
+
+/** Phones: logo and a settings shortcut (the profile picture), on every page. */
+function PhoneTopBar() {
+  const { data: profile } = useProfile();
+  return (
+    <header className="sticky top-0 z-20 flex items-center justify-between bg-paper/90 px-4 pb-2 pt-[calc(8px+env(safe-area-inset-top))] backdrop-blur tablet:hidden">
+      <Wordmark size={32} />
+      <NavLink to="/settings" aria-label="Profile and settings" className="rounded-[30%]">
+        {profile ? <Avatar url={profile.avatarUrl} name={profile.name || profile.email} size={40} /> : <Icon name="settings" size={24} />}
+      </NavLink>
+    </header>
   );
 }
 
@@ -180,6 +193,7 @@ export function AppShell() {
     <PullToRefresh onRefresh={pullToRefresh}>
       <div className="min-h-dvh">
         <DemoNotice />
+        <PhoneTopBar />
         <div className="flex">
           <aside className="sticky top-0 hidden h-dvh w-[240px] shrink-0 flex-col gap-7 px-4 py-6 desktop:flex" aria-label="Main">
             <Wordmark size={40} className="px-1" />
@@ -197,7 +211,7 @@ export function AppShell() {
             <NavLinks variant="rail" />
           </nav>
 
-          <main className="min-w-0 flex-1 px-4 pb-32 pt-6 tablet:px-6 tablet:pb-16 desktop:px-8">
+          <main className="min-w-0 flex-1 px-4 pb-32 pt-3 tablet:px-6 tablet:pt-6 tablet:pb-16 desktop:px-8">
             <div className="mx-auto max-w-[1180px]">
               <Outlet />
             </div>

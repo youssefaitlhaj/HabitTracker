@@ -13,7 +13,7 @@ import type { Ledger } from '@/state/ledger';
 import { Button } from '@/ui/Button';
 import { CalendarGrid } from '@/ui/CalendarGrid';
 import { cx } from '@/ui/cx';
-import { Avatar, EmptyState, PageHeader, ProgressRing, SectionTitle } from '@/ui/Display';
+import { EmptyState, PageHeader, ProgressRing, SectionTitle } from '@/ui/Display';
 import { Icon } from '@/ui/Icon';
 import { tokenColor } from '@/ui/theme';
 import { useToast } from '@/ui/Toast';
@@ -23,21 +23,16 @@ import { useTaskDialogs } from '@/features/tasks/TaskDialogs';
 import { TasksSummaryCard, TodoPanel } from '@/features/tasks/TodoPanel';
 import { Segmented } from '@/ui/Choice';
 
-/** Header actions: add buttons on larger screens; on phones, the profile shortcut (Settings left the tab bar). */
+/** Header actions: add buttons on larger screens (phones use the + in the tab bar). */
 function TodayActions({ ledger }: { ledger: Ledger }) {
   const tasks = useTaskDialogs();
   return (
-    <>
-      <div className="hidden gap-2 tablet:flex">
-        <Button variant="secondary" icon="plus" onClick={() => tasks.edit(undefined, { date: ledger.today })}>
-          Task
-        </Button>
-        <NewHabitButton>Habit</NewHabitButton>
-      </div>
-      <Link to="/settings" aria-label="Profile and settings" className="tablet:hidden">
-        <Avatar url={ledger.profile.avatarUrl} name={ledger.profile.name || ledger.profile.email} size={44} />
-      </Link>
-    </>
+    <div className="hidden gap-2 tablet:flex">
+      <Button variant="secondary" icon="plus" onClick={() => tasks.edit(undefined, { date: ledger.today })}>
+        Task
+      </Button>
+      <NewHabitButton>Habit</NewHabitButton>
+    </div>
   );
 }
 
